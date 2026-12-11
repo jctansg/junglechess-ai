@@ -111,9 +111,7 @@ engine stronger.
 ## Credits
 
 Animal artwork is [Twemoji](https://github.com/jdecked/twemoji), CC BY 4.0, recoloured only
-where a piece needed to read at board size. The leopard is derived from the tiger's head
-geometry — every emoji set draws 🐆 as a full-body side view, which reads as a tiny animal
-next to seven portraits.
+where a piece needed to read at board size.
 
 ## License
 
