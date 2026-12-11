@@ -1,0 +1,18 @@
+{
+  "name": "JungleChess AI",
+  "short_name": "JungleChess AI",
+  "description": "Dou Shou Qi (斗兽棋 / Animal Chess) on a 7×9 board. Rats swim, lions and tigers leap the river, traps weaken. Play Jade or Red against a built-in engine or your own OpenAI-compatible model — every AI move is checked against the legal list.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5eddf",
+  "theme_color": "#2f6b52",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

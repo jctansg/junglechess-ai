@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JungleChess AI — 与 AI 对弈斗兽棋</title>
+<meta name="description" content="7×9 棋盘的斗兽棋：老鼠下水、狮虎跳河、陷阱降级。执青或执红，对阵内置引擎或你自己的 OpenAI 兼容模型——每一步 AI 走法都经过合法着法校验。">
+<meta name="keywords" content="dou shou qi, jungle chess, animal chess, 斗兽棋, AI jungle chess, play jungle chess online, jungle chess engine, OpenAI jungle chess, BYOK AI, private board game">
+<meta name="author" content="AIKit">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f5eddf">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://jctansg.github.io/junglechess-ai/zh.html">
+<link rel="alternate" hreflang="en" href="https://jctansg.github.io/junglechess-ai/">
+<link rel="alternate" hreflang="zh" href="https://jctansg.github.io/junglechess-ai/zh.html">
+<link rel="alternate" hreflang="hi" href="https://jctansg.github.io/junglechess-ai/hi.html">
+<link rel="alternate" hreflang="es" href="https://jctansg.github.io/junglechess-ai/es.html">
+<link rel="alternate" hreflang="fr" href="https://jctansg.github.io/junglechess-ai/fr.html">
+<link rel="alternate" hreflang="id" href="https://jctansg.github.io/junglechess-ai/id.html">
+<link rel="alternate" hreflang="pt" href="https://jctansg.github.io/junglechess-ai/pt.html">
+<link rel="alternate" hreflang="ru" href="https://jctansg.github.io/junglechess-ai/ru.html">
+<link rel="alternate" hreflang="ar" href="https://jctansg.github.io/junglechess-ai/ar.html">
+<link rel="alternate" hreflang="ja" href="https://jctansg.github.io/junglechess-ai/ja.html">
+<link rel="alternate" hreflang="ko" href="https://jctansg.github.io/junglechess-ai/ko.html">
+<link rel="alternate" hreflang="vi" href="https://jctansg.github.io/junglechess-ai/vn.html">
+<link rel="alternate" hreflang="x-default" href="https://jctansg.github.io/junglechess-ai/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jctansg.github.io/junglechess-ai/zh.html">
+<meta property="og:title" content="JungleChess AI — 与 AI 对弈斗兽棋">
+<meta property="og:description" content="7×9 棋盘的斗兽棋：老鼠下水、狮虎跳河、陷阱降级。执青或执红，对阵内置引擎或你自己的 OpenAI 兼容模型——每一步 AI 走法都经过合法着法校验。">
+<meta property="og:site_name" content="AIKit">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://jctansg.github.io/junglechess-ai/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="JungleChess AI — a Dou Shou Qi board in the browser, with a built-in engine or your own AI endpoint as the opponent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JungleChess AI — 与 AI 对弈斗兽棋">
+<meta name="twitter:description" content="7×9 棋盘的斗兽棋：老鼠下水、狮虎跳河、陷阱降级。执青或执红，对阵内置引擎或你自己的 OpenAI 兼容模型——每一步 AI 走法都经过合法着法校验。">
+<meta name="twitter:image" content="https://jctansg.github.io/junglechess-ai/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "url": "https://jctansg.github.io/junglechess-ai/zh.html",
+  "inLanguage": "zh",
+  "name": "JungleChess AI",
+  "alternateName": "Dou Shou Qi · Animal Chess · 斗兽棋",
+  "description": "7×9 棋盘的斗兽棋，对阵内置引擎或任意兼容 OpenAI 的 AI 模型——每一步 AI 走法都经过合法着法校验。",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Complete Dou Shou Qi rules — river, traps, dens, leaping lions and tigers, the rat that beats the elephant",
+    "Built-in negamax engine — no setup, no account, no network",
+    "Optional AI opponent via your own OpenAI-compatible endpoint",
+    "Every AI move validated against the legal move list before it plays",
+    "Twelve languages with a per-language page and selector",
+    "Private by default — the page has no backend and no tracking"
+  ]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232f6b52'/%3E%3Cg fill='%23f6eeda'%3E%3Cellipse cx='12' cy='15' rx='3.2' ry='4'/%3E%3Cellipse cx='18' cy='11' rx='3.2' ry='4'/%3E%3Cellipse cx='25' cy='11' rx='3.2' ry='4'/%3E%3Cellipse cx='31' cy='15' rx='3.2' ry='4'/%3E%3Cpath d='M21 18c4 0 7 3 7 6.4 0 2.6-2 4.3-4.5 4.3-1.2 0-1.8-.4-2.5-.4s-1.3.4-2.5.4C16 28.7 14 27 14 24.4 14 21 17 18 21 18Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar">
+    <div class="brand">
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6.7" cy="9" rx="1.9" ry="2.4"/><ellipse cx="10.1" cy="6.3" rx="1.9" ry="2.4"/><ellipse cx="13.9" cy="6.3" rx="1.9" ry="2.4"/><ellipse cx="17.3" cy="9" rx="1.9" ry="2.4"/><path d="M12 12.6c3 0 5.4 2.4 5.4 5 0 2-1.5 3.4-3.4 3.4-.9 0-1.4-.3-2-.3s-1.1.3-2 .3c-1.9 0-3.4-1.4-3.4-3.4 0-2.6 2.4-5 5.4-5Z"/></svg></div>
+      <div class="brandText">
+        <b>Jungle<span class="brandAlt">Chess</span> AI</b>
+        <small>AnimalChess · 斗兽棋</small>
+      </div>
+    </div>
+    <div class="barRight">
+      <button class="btn primary connectBtn" id="connectBtn" type="button" aria-label="Connect your AI" data-i18n-attr="aria-label:connect.btn;title:connect.title">
+        <svg class="connectIco" viewBox="5 1 14 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+        <span class="connectTxt" data-i18n="connect.btn">Connect your AI</span><span class="connectShort">AI</span>
+      </button>
+      <button class="statusPill" id="statusPill" type="button" title="AI settings" data-i18n-attr="title:status.pillTitle" hidden>
+        <i></i><span id="statusText">Built-in engine</span>
+      </button>
+      <div class="langSelect" id="langSelect">
+        <button class="langBtn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" data-i18n-attr="aria-label:nav.lang;title:nav.lang">
+          <span class="langFull" id="langFull">中文</span><span class="langCode" id="langCode">ZH</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="langMenu" id="langMenu" role="listbox" hidden>
+          <li role="option" data-value="index.html" data-full="English" data-code="EN" aria-selected="false">English</li>
+          <li role="option" data-value="zh.html" data-full="中文" data-code="ZH" aria-selected="true">中文</li>
+          <li role="option" data-value="hi.html" data-full="हिन्दी" data-code="HI" aria-selected="false">हिन्दी</li>
+          <li role="option" data-value="es.html" data-full="Español" data-code="ES" aria-selected="false">Español</li>
+          <li role="option" data-value="fr.html" data-full="Français" data-code="FR" aria-selected="false">Français</li>
+          <li role="option" data-value="id.html" data-full="Bahasa Indonesia" data-code="ID" aria-selected="false">Bahasa Indonesia</li>
+          <li role="option" data-value="pt.html" data-full="Português" data-code="PT" aria-selected="false">Português</li>
+          <li role="option" data-value="ru.html" data-full="Русский" data-code="RU" aria-selected="false">Русский</li>
+          <li role="option" data-value="ar.html" data-full="العربية" data-code="AR" aria-selected="false">العربية</li>
+          <li role="option" data-value="ja.html" data-full="日本語" data-code="JA" aria-selected="false">日本語</li>
+          <li role="option" data-value="ko.html" data-full="한국어" data-code="KO" aria-selected="false">한국어</li>
+          <li role="option" data-value="vn.html" data-full="Tiếng Việt" data-code="VN" aria-selected="false">Tiếng Việt</li>
+        </ul>
+      </div>
+      <button class="shareBtn" id="shareBtn" type="button" data-i18n-attr="aria-label:nav.share;title:nav.share">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span class="shareTxt" data-i18n="nav.share">Share</span>
+      </button>
+      <button class="iconBtn" id="rulesBtn" type="button" data-i18n-attr="title:rules.aria;aria-label:rules.aria">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2-2.5 3.6"/><path d="M12 17.2v.2"/></svg>
+      </button>
+      <button class="iconBtn" id="settingsBtn" type="button" data-i18n-attr="title:settings.aria;aria-label:settings.aria" hidden>
+        <svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="game">
+    <div class="boardCol">
+      <div class="boardShell">
+        <div class="board" id="board" role="application" data-i18n-attr="aria-label:board.aria">
+          <div class="squares" id="squares"></div>
+          <div class="startOverlay" id="startOverlay">
+            <div class="startCard">
+              <div class="startKicker" data-i18n="start.kicker">Animal Chess</div>
+              <h1 class="startTitle">Jungle<em>Chess</em></h1>
+              <div class="startCn">斗 兽 棋</div>
+              <ul class="startRules">
+                <li data-i18n-html="start.rule1">Eight animals each. <b>Elephant</b> is strongest, <b>rat</b> weakest — but the rat beats the elephant.</li>
+                <li data-i18n-html="start.rule2">Only the rat swims. Lions and tigers leap the river.</li>
+                <li data-i18n-html="start.rule3">Win by entering the enemy den, taking every animal, or leaving no legal move.</li>
+              </ul>
+              <div class="startBtns">
+                <button class="btn primary" type="button" data-side="jade" data-i18n="start.jade">Play Jade · first</button>
+                <button class="btn ghost" type="button" data-side="red" data-i18n="start.red">Play Red</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="underBar">
+        <span class="badge" id="aiBadge">Engine</span>
+        <span id="hintLine" data-i18n="hint.pick">Pick a side to begin.</span>
+      </div>
+    </div>
+
+    <aside class="side">
+      <section class="card">
+        <div class="turnHead">
+          <span class="turnDot" id="turnDot"></span>
+          <h2 id="turnChip" data-i18n="status.ready">Ready</h2>
+          <span class="turnSub" id="turnSub" data-i18n="status.choose">Choose a side</span>
+        </div>
+        <div class="thought" id="thought" hidden></div>
+        <div class="actions">
+          <button class="btn ghost" id="undoBtn" type="button" disabled data-i18n="undo.btn">Undo</button>
+          <button class="btn ghost" id="newBtn" type="button" data-i18n="new.btn">New game</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="cardHead"><h3 data-i18n="moves.title">Moves</h3><span id="moveCount">0</span></div>
+        <ol class="mvList" id="moveList"></ol>
+      </section>
+
+      <section class="card aiCard">
+        <div class="cardHead"><h3 data-i18n="opp.title">Opponent</h3><span id="aiState" data-i18n="opp.local">local</span></div>
+        <p class="aiLine" id="aiLine"></p>
+        <div class="rankKey" id="rankKey"></div>
+        <button class="linkBtn" id="aiSettingsBtn" type="button" data-i18n="opp.settings">AI settings</button>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="wrap footBar">
+  <p class="footNote" data-i18n-html="foot.noteHtml">Animal artwork by Twemoji, CC BY 4.0.</p>
+  <div class="footIcons">
+    <button class="footIcon" id="footShare" type="button" data-i18n-attr="aria-label:foot.share;title:foot.share">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    </button>
+    <button class="footIcon" id="footContact" type="button" data-contact-open data-i18n-attr="aria-label:foot.contact;title:foot.contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+    </button>
+    <a class="footIcon" href="https://github.com/jctansg/junglechess-ai" target="_blank" rel="noopener" data-i18n-attr="aria-label:foot.gh;title:foot.gh">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+    </a>
+  </div>
+</footer>
+
+<!-- AI settings -->
+<div class="sheet" id="settingsSheet" hidden>
+  <div class="sheetBackdrop" data-close-settings></div>
+  <div class="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="settingsTitle" data-i18n="settings.title">AI settings</h2>
+        <p data-i18n="settings.sub">Any OpenAI-compatible chat completions API: OpenAI, OpenRouter, Groq, LM Studio, Ollama, vLLM… Leave it empty to play the built-in engine.</p>
+      </div>
+      <button class="closeBtn" type="button" data-close-settings data-i18n-attr="aria-label:settings.close">✕</button>
+    </div>
+    <form id="settingsForm" autocomplete="off" novalidate>
+      <div class="field">
+        <label for="cfgUrl"><span data-i18n="settings.url">Base URL</span> <span>https://…</span></label>
+        <input class="input" id="cfgUrl" type="url" spellcheck="false" placeholder="https://api.openai.com/v1">
+        <p class="hintLine"><span data-i18n="settings.resolved">Resolved endpoint:</span> <code id="cfgResolved">—</code></p>
+      </div>
+      <div class="field">
+        <label for="cfgKey"><span data-i18n="settings.key">API key</span> <span data-i18n="settings.keyNote">stored in this browser</span></label>
+        <div class="keyRow">
+          <input class="input" id="cfgKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+          <button class="btn ghost" id="toggleKey" type="button" data-i18n="settings.show">Show</button>
+        </div>
+        <p class="hintLine" data-i18n="settings.keyHint">Leave blank for local servers that need no auth.</p>
+      </div>
+      <div class="field">
+        <label for="cfgModel"><span data-i18n="settings.model">Model</span> <span data-i18n="settings.modelNote">exact id</span></label>
+        <div class="keyRow">
+          <input class="input" id="cfgModel" type="text" spellcheck="false" placeholder="gpt-4o-mini">
+          <button class="btn ghost" id="fetchModels" type="button" data-i18n="settings.list">List</button>
+        </div>
+        <div class="modelChips" id="modelChips" hidden></div>
+      </div>
+      <div class="field">
+        <label for="cfgTemp"><span data-i18n="settings.temp">Temperature</span> <span data-i18n="settings.tempNote">how boldly it plays</span></label>
+        <div class="sliderRow">
+          <input id="cfgTemp" type="range" min="0" max="1.2" step="0.05" value="0.2">
+          <span class="sliderVal" id="cfgTempVal">0.20</span>
+        </div>
+      </div>
+      <div class="sheetFoot">
+        <button class="btn ghost" id="testConn" type="button" data-i18n="settings.test">Test connection</button>
+        <button class="btn primary" type="submit" data-i18n="settings.save">Save settings</button>
+        <div class="testResult" id="testResult"></div>
+      </div>
+      <p class="privacy" data-i18n-html="settings.privacy"><b>Privacy:</b> this page has no backend. Your API key is saved in this browser’s localStorage and sent only to the endpoint you enter. <b>Every AI move is checked</b> against the legal move list — a bad move is replaced by the built-in engine.</p>
+    </form>
+  </div>
+</div>
+
+<!-- rules -->
+<div class="sheet" id="rulesSheet" hidden>
+  <div class="sheetBackdrop" data-close-rules></div>
+  <div class="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="sheetHead">
+      <div>
+        <h2 id="rulesTitle" data-i18n="rules.title">How to play</h2>
+      </div>
+      <button class="closeBtn" type="button" data-close-rules data-i18n-attr="aria-label:settings.close">✕</button>
+    </div>
+    <div class="keyHead" data-i18n="rules.keyHead">Animals — higher number wins</div>
+    <div class="pieceKey" id="pieceKey"></div>
+    <p class="ruleNote" data-i18n="rules.note">The same eight animals are on both sides. An animal takes an enemy of equal or lower rank.</p>
+    <ul class="rulesList">
+      <li data-i18n-html="rules.move"><b>Move.</b> One animal moves one square, up, down, left or right — never diagonally. It may not enter its own den.</li>
+      <li data-i18n-html="rules.rat"><b>Rat and elephant.</b> The rat may take the elephant. The elephant may never take the rat.</li>
+      <li data-i18n-html="rules.water"><b>Water.</b> Only the rat enters a river square. A land animal cannot take a piece in the water, and a swimming rat cannot take onto land. Two rats in the water may take each other.</li>
+      <li data-i18n-html="rules.leap"><b>Leap.</b> A lion or tiger jumps straight across a whole river and lands on the first land square beyond — two squares sideways, three squares up or down — and may capture there. Any rat in the water it crosses blocks the leap.</li>
+      <li data-i18n-html="rules.trap"><b>Traps.</b> An animal in an enemy trap has rank 0, so any enemy can take it. The traps around the jade den are <span class="k">c1</span> <span class="k">e1</span> <span class="k">d2</span>; around the red den <span class="k">c9</span> <span class="k">e9</span> <span class="k">d8</span>.</li>
+      <li data-i18n-html="rules.win"><b>Win.</b> Move any animal into the enemy den, take every enemy animal, or leave the enemy with no legal move.</li>
+      <li data-i18n-html="rules.ai"><b>AI.</b> Your animal moves come from the legal list only. A model reply is checked before it plays; if it is illegal, the built-in engine steps in.</li>
+    </ul>
+    <p class="credit" data-i18n="rules.credit">Animal artwork: Twemoji · CC BY 4.0</p>
+    <div class="sheetFoot"><button class="btn primary" type="button" data-close-rules data-i18n="rules.gotIt">Got it</button></div>
+  </div>
+</div>
+
+<!-- end -->
+<div class="sheet" id="endDialog" hidden>
+  <div class="sheetBackdrop" data-close-end></div>
+  <div class="sheetPanel endCard" role="dialog" aria-modal="true" aria-labelledby="endHeadline">
+    <div class="endKicker" id="endKicker">Game over</div>
+    <h2 id="endHeadline">You win</h2>
+    <p class="endBody" id="endBody"></p>
+    <div class="endBtns">
+      <button class="btn ghost" type="button" id="endClose" data-i18n="end.close">Look at board</button>
+      <button class="btn primary" type="button" id="endNew" data-i18n="end.new">Play again</button>
+    </div>
+  </div>
+</div>
+
+<!-- contact -->
+<div class="sheet" id="contactSheet" hidden>
+  <div class="sheetBackdrop" data-close-contact></div>
+  <form class="sheetPanel contactPanel" id="contactForm" novalidate>
+    <div class="sheetHead">
+      <div>
+        <h2 data-i18n="contact.title">Contact</h2>
+      </div>
+      <button class="closeBtn" type="button" data-close-contact aria-label="Close" title="Close">✕</button>
+    </div>
+    <label class="cField"><span data-i18n="contact.name">Name</span>
+      <input class="input" id="cfName" name="name" type="text" required maxlength="100" autocomplete="name">
+    </label>
+    <label class="cField"><span data-i18n="contact.email">Email</span>
+      <input class="input" id="cfEmail" name="email" type="email" required maxlength="200" autocomplete="email">
+    </label>
+    <label class="cField"><span data-i18n="contact.message">Message</span>
+      <textarea class="input" id="cfMessage" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+    </label>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn primary cSend" id="cfSend" type="submit"><span data-i18n="contact.send">Send</span></button>
+    <p class="cStatus" id="contactStatus" role="status" hidden></p>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+<script>
+  // Register the service worker so the app shell and fonts are cached
+  // and the page keeps working without an internet connection. AI calls
+  // still go straight to the user's own endpoint.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
