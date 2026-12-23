@@ -5,7 +5,7 @@ against a built-in engine, or connect any OpenAI-compatible model and let it pla
 
 **Live:** https://jctansg.github.io/junglechess-ai/
 
-No build step, no framework, no backend. Open `index.html` from a static server and it runs.
+Built with Astro as a static site. No backend.
 
 ---
 
@@ -43,20 +43,7 @@ except the request you configure yourself.
 ---
 
 ## Languages
-
-Twelve, each as its own HTML file with its own `hreflang`, `og:locale` and JSON-LD
-`inLanguage`, plus a selector in the header:
-
-`en` English · `zh` 中文 · `hi` हिन्दी · `es` Español · `fr` Français · `id` Bahasa Indonesia ·
-`pt` Português · `ru` Русский · `ar` العربية · `ja` 日本語 · `ko` 한국어 · `vi` Tiếng Việt
-
-Arabic ships as `ar.html` with `dir="rtl"`. The surrounding chrome mirrors; the board does not —
-a 7×9 grid with lettered files has to keep its orientation to stay readable.
-
-Each page is a standalone static file: its `<head>` copy and language metadata are written
-into that file, and its visible strings come from `i18n.js` at runtime. To add a language, add
-an entry to `LANGS` and `META` and a dictionary to `STR` in `i18n.js`, then copy an existing
-page and update its `<html lang>`, `title` and head metadata.
+English lives at `/`; the other eleven languages get their own routes (`/zh/`, `/hi/`, `/es/`, `/fr/`, `/id/`, `/pt/`, `/ru/`, `/ar/`, `/ja/`, `/ko/`, `/vi/`). `vn` is the internal code; it maps to the ISO `vi` prefix. Pick a language in the topbar to switch. Arabic renders right-to-left.
 
 ---
 
@@ -74,40 +61,60 @@ reach light up — then tap a destination. Tapping the same animal again deselec
 
 ---
 
-## Run locally
+## Requirements
+- Node.js `>=22.23.4`
+- npm
 
-ES modules will not load over `file://`, so serve the directory:
+## Commands
+Run these from the project root:
 
-```bash
-python3 -m http.server 8000
-# then open http://localhost:8000/
+```sh
+npm install
+npm run dev       # local dev server at localhost:4321/junglechess-ai/
+npm run build     # production build into dist/
+npm run preview   # preview dist/ locally
+npm run astro ... # run Astro CLI commands
 ```
+
+The deployable site is the `dist/` directory. It is deployed at `https://jctansg.github.io/junglechess-ai/`, so `astro.config.mjs` sets `site` and `base`.
+
+The contact endpoint only accepts requests from the GitHub Pages origin, so contact delivery works on the deployed site; local previews show the endpoint error by design.
+
+## Project structure
+```text
+src/
+├── pageComponents/   Page body (JungleChess.astro)
+├── layouts/          Base HTML document and head metadata
+├── lib/              i18n dictionaries, locale helpers, SEO, sitemap
+├── pages/            Routes (/ and /[locale]/), 404 and sitemap.xml endpoint
+├── scripts/          Game engine and AI logic (app.js)
+├── styles/           Global CSS
+├── data/             Per-language head copy and JSON-LD metadata
+└── content.js        Site identity and canonical URL
+public/
+├── icon.svg
+├── og-image.png
+├── manifest.webmanifest
+├── assets/           Animal artwork (SVG)
+└── sw.js             Service worker (PWA offline cache)
+```
+
+All twelve routes share one page component, one stylesheet and the same two ES modules; changing game logic or a translation is a single-file edit that takes effect on every language.
+
+## Updating content
+- Site identity and canonical URL: `SITE` in `src/content.js`
+- Languages and URL prefixes: `src/lib/locales.js`
+- Translations: `STR` in `src/lib/i18n.js`
+- Per-language head copy and JSON-LD metadata: `SEO` and `JSONLD` in `src/data/seo.js`
+- Page copy and markup: `src/pageComponents/JungleChess.astro`
+- Game logic, engine and prompts: `src/scripts/app.js`
+
+## Deployment
+1. Run `npm run build`.
+2. Upload the contents of `dist/` to the static host.
+3. Confirm `SITE.url` in `src/content.js` and `base` in `astro.config.mjs` match the final public URL.
 
 ---
-
-## Structure
-
-```
-junglechess-ai/
-├── index.html            English page
-├── zh.html … vn.html     the other eleven languages
-├── app.js                rules, engine, AI turn, rendering, wiring (ES module)
-├── i18n.js               LANGS, META and the twelve string dictionaries
-├── style.css             all styling, including the RTL overrides
-├── assets/               rat, cat, dog, wolf, leopard, tiger, lion, elephant (SVG)
-└── og-image.png          social preview
-```
-
-There is no build step and no tooling directory — deploy the folder as-is. The twelve pages
-share one stylesheet, one stylesheet's worth of markup, and the same two ES modules; changing
-game logic or a translation is a single-file edit that takes effect on every language.
-
-The rules, the search and the move generator live in the first five sections of `app.js`;
-`evaluate()` and `searchMove()` are the two functions worth reading if you want to make the
-engine stronger.
-
----
-
 ## Credits
 
 Animal artwork is [Twemoji](https://github.com/jdecked/twemoji), CC BY 4.0, recoloured only

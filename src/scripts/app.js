@@ -16,7 +16,7 @@
  * @module app
  */
 
-import { t, applyStaticI18n } from './i18n.js';
+import { t } from '../lib/i18n.js';
 
 /* ================================================================== *
  * 1. Board geometry and the rules constants
@@ -1472,11 +1472,11 @@ async function fetchModels() {
  * @returns {void}
  */
 function markLang() {
-  const curFile = location.pathname.split('/').pop() || 'index.html';
+  const curLang = document.documentElement.dataset.lang || 'en';
   const langFull = $('#langFull'), langCode = $('#langCode');
 
-  $$('#langMenu li').forEach(function (li) {
-    const on = li.dataset.value === curFile;
+  $('#langMenu li').forEach(function (li) {
+    const on = li.dataset.lang === curLang;
     li.setAttribute('aria-selected', on ? 'true' : 'false');
     if (on && langFull && langCode) {
       langFull.textContent = li.dataset.full || '';
@@ -1682,7 +1682,6 @@ function wire() {
 }
 
 /* Boot: translate the static markup first, then build the dynamic parts. */
-applyStaticI18n();
 loadCfg();
 renderLegends();
 syncAiLabels();
